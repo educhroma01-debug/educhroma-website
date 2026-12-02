@@ -1,27 +1,105 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b2545">
 <title>Testing Services | EduChroma Analyticals</title>
 <meta name="description" content="Analytical testing services, pharmaceutical analysis, food testing, HPLC testing and method development by EduChroma Analyticals, Vadodara.">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
 body{margin:0;font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;color:#0b192c}
 a{text-decoration:none}
 
-/* NAVIGATION */
-.ec-nav{background:#fff;position:sticky;top:0;z-index:999;box-shadow:0 4px 20px rgba(9,43,80,.09)}
-.ec-nav-inner{max-width:1320px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.ec-logo{width:190px;max-height:65px;object-fit:contain}
-.ec-nav-links{display:flex;align-items:center;gap:23px}
-.ec-nav-links a{font-size:12px;font-weight:800;color:#173957;letter-spacing:.3px;white-space:nowrap}
-.ec-nav-links a:hover,.ec-nav-links a.active{color:#0784d5}
-.ec-menu-btn{display:none;border:0;background:#eaf5ff;color:#092b50;font-size:25px;padding:7px 12px;border-radius:8px;cursor:pointer}
+/* INDEX PAGE EXACT NAVIGATION HEADER */
+.ec-site-header, .ec-site-header * { box-sizing: border-box; }
+.ec-site-header {
+  position: sticky; top: 0; z-index: 9999; width: 100%;
+  background: rgba(255,255,255,.96); backdrop-filter: blur(14px);
+  border-bottom: 1px solid #e4edf4; box-shadow: 0 4px 18px rgba(11,37,69,.045);
+  font-family: 'Plus Jakarta Sans','Segoe UI',sans-serif;
+}
+.ec-nav-wrap {
+  max-width: 1280px; min-height: 76px; margin: auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.ec-brand {
+  display: flex; align-items: center; flex: 0 0 auto; text-decoration: none; line-height: 1;
+}
+.ec-brand img {
+  display: block; width: 220px; max-width: 100%; height: auto; max-height: 62px; object-fit: contain;
+}
+@media(max-width:760px) {
+  .ec-brand img { width: 180px; max-height: 52px; }
+}
+.ec-nav-links {
+  display: flex; align-items: center; gap: 21px;
+}
+.ec-nav-links a {
+  position: relative;
+  color: #30465b; text-decoration: none; font-size: 12px; font-weight: 800; transition: color .2s ease;
+}
+.ec-nav-links a:hover {
+  color: #079b96;
+}
+/* TESTING SERVICES ACTIVE HIGHLIGHT */
+.ec-nav-links a.ec-active {
+  color: #079b96;
+}
+.ec-nav-links a.ec-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2.5px;
+  border-radius: 4px;
+  background: #079b96;
+}
+.ec-nav-links .ec-nav-cta {
+  padding: 11px 17px; border-radius: 30px; color: #fff;
+  background: linear-gradient(135deg,#078d8b,#056c78);
+  box-shadow: 0 5px 14px rgba(0,128,128,.16);
+}
+.ec-nav-links .ec-nav-cta:hover {
+  color: #fff; transform: translateY(-2px);
+}
+.ec-nav-toggle {
+  display: none; border: 0; background: #eaf8f8; color: #0b2545;
+  width: 42px; height: 42px; border-radius: 12px; font-size: 23px; cursor: pointer;
+}
+.ec-floating-wa {
+  position: fixed; right: 22px; bottom: 22px; z-index: 10000;
+  width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; color: #fff; background: #20c76a;
+  box-shadow: 0 8px 25px rgba(0,0,0,.2); text-decoration: none; transition: transform .2s ease;
+}
+.ec-floating-wa:hover { transform: translateY(-4px) scale(1.04); }
+.ec-floating-wa svg { width: 30px; height: 30px; fill: currentColor; }
+@media(max-width:900px) {
+  .ec-nav-links { gap: 12px; }
+  .ec-nav-links a { font-size: 11px; }
+}
+@media(max-width:760px) {
+  .ec-nav-wrap { min-height: 68px; padding: 0 16px; }
+  .ec-nav-toggle { display: block; }
+  .ec-nav-links {
+    display: none; position: absolute; top: 68px; left: 0; right: 0;
+    padding: 17px 20px 22px; background: #fff; border-bottom: 1px solid #e4edf4;
+    box-shadow: 0 14px 22px rgba(11,37,69,.09); flex-direction: column; align-items: stretch; gap: 0;
+  }
+  .ec-nav-links.ec-open { display: flex; }
+  .ec-nav-links a { padding: 12px 5px; font-size: 13px; }
+  .ec-nav-links a.ec-active::after { display: none; }
+  .ec-nav-links a.ec-active { background: #eaf8f8; border-radius: 8px; padding-left: 10px; }
+  .ec-nav-links .ec-nav-cta { margin-top: 8px; text-align: center; }
+}
 
 /* TESTING HERO */
 .testing-hero{background:#0b192c;color:#fff;padding:40px 24px;width:100%;border-radius:0}
@@ -124,30 +202,30 @@ a{text-decoration:none}
 .ec-footer-bottom-links a{color:#9eb2c8;font-size:11px;text-decoration:none}
 .ec-footer-bottom-links a:hover{color:#62e0d5}
 
-@media(max-width:1100px){.ec-nav-links{gap:13px}.ec-nav-links a{font-size:10px}.ec-footer-grid{grid-template-columns:repeat(3,1fr);gap:35px 25px}}
-@media(max-width:800px){.ec-menu-btn{display:block}.ec-nav-inner{flex-wrap:wrap}.ec-nav-links{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:0;padding:10px 0}.ec-nav-links.show{display:flex}.ec-nav-links a{width:100%;padding:13px 8px;border-top:1px solid #edf2f7;font-size:12px}.ec-footer-grid{grid-template-columns:repeat(2,1fr)}.ec-footer-brand,.ec-footer-contact{grid-column:1/-1}}
-@media(max-width:599px){.ec-logo{width:155px}.services-section,.instr-section{padding:30px 10px}.services-header h2,.instr-header h2{font-size:21px}.quality-box{padding:18px}.bottom-banner{padding:22px 18px;align-items:stretch}.banner-text{text-align:center}.ec-footer{padding:45px 22px 20px}.ec-footer-cta{flex-direction:column;align-items:flex-start;padding:20px}.ec-footer-cta a{width:100%;text-align:center}.ec-footer-bottom{flex-direction:column;text-align:center}.ec-footer-bottom-links{justify-content:center}}
+@media(max-width:1100px){.ec-footer-grid{grid-template-columns:repeat(3,1fr);gap:35px 25px}}
+@media(max-width:800px){.ec-footer-grid{grid-template-columns:repeat(2,1fr)}.ec-footer-brand,.ec-footer-contact{grid-column:1/-1}}
+@media(max-width:599px){.services-section,.instr-section{padding:30px 10px}.services-header h2,.instr-header h2{font-size:21px}.quality-box{padding:18px}.bottom-banner{padding:22px 18px;align-items:stretch}.banner-text{text-align:center}.ec-footer{padding:45px 22px 20px}.ec-footer-cta{flex-direction:column;align-items:flex-start;padding:20px}.ec-footer-cta a{width:100%;text-align:center}.ec-footer-bottom{flex-direction:column;text-align:center}.ec-footer-bottom-links{justify-content:center}}
 @media(max-width:380px){.ec-footer-grid{grid-template-columns:1fr}.ec-footer-brand,.ec-footer-contact{grid-column:auto}}
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
-<header class="ec-nav">
-  <div class="ec-nav-inner">
-    <a href="index.html#home">
-      <img class="ec-logo" src="https://lh3.googleusercontent.com/d/1thN-5rWyCKQo5sAtCncxybJRNWt0dPy-" alt="EduChroma Analyticals">
+<!-- INDEX PAGE EXACT NAVIGATION HEADER -->
+<header class="ec-site-header">
+  <div class="ec-nav-wrap">
+    <a class="ec-brand" href="index.html#home" aria-label="EduChroma Analyticals Home">
+      <img src="https://lh3.googleusercontent.com/d/1thN-5rWyCKQo5sAtCncxybJRNWt0dPy-" alt="EduChroma Analyticals logo">
     </a>
-    <button class="ec-menu-btn" onclick="toggleEcMenu()" aria-label="Toggle navigation">☰</button>
-    <nav class="ec-nav-links" id="ecNavLinks">
-      <a href="index.html#home">HOME</a>
-      <a href="about.html">ABOUT</a>
-      <a href="training.html">TRAINING</a>
-      <a class="active" href="testing.html">TESTING SERVICES</a>
-      <a href="index.html#research">RESEARCH</a>
-      <a href="index.html#gallery">GALLERY</a>
-      <a href="index.html#contact">CONTACT US</a>
+    <button class="ec-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" onclick="ecToggleNav()">☰</button>
+    <nav class="ec-nav-links" id="ecSiteNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="training.html">Training</a>
+      <a href="testing.html" class="ec-active" aria-current="page">Testing Services</a>
+      <a href="research.html">Research</a>
+      <a href="gallery.html">Gallery</a>
+      <a class="ec-nav-cta" href="https://wa.me/918141108657?text=Hello%20EduChroma%2C%20I%20would%20like%20more%20information." target="_blank" rel="noopener noreferrer">Contact Us ↗</a>
     </nav>
   </div>
 </header>
@@ -239,7 +317,7 @@ a{text-decoration:none}
       <div class="service-icon-box">
         <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
       </div>
-      <h3>Method Development & Validation</h3>
+      <h3>Method Development &amp; Validation</h3>
       <p>Development of new analytical methods and validation as per applicable ICH guidelines.</p>
     </div>
 
@@ -256,7 +334,7 @@ a{text-decoration:none}
         <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
       </div>
       <h3>Specialized Analysis</h3>
-      <p>Customized analytical solutions for specific industry requirements and R&D projects.</p>
+      <p>Customized analytical solutions for specific industry requirements and R&amp;D projects.</p>
     </div>
 
   </div>
@@ -331,7 +409,7 @@ a{text-decoration:none}
       <p>Get accurate results for your samples with the support of our expert team.</p>
     </div>
     <div class="banner-buttons">
-      <a href="https://wa.me/918141108657?text=Hello%20EduChroma%2C%20I%20want%20to%20enquire%20about%20testing%20services." class="btn-enquire" target="_blank">Enquire Now</a>
+      <a href="https://wa.me/918141108657?text=Hello%20EduChroma%2C%20I%20want%20to%20enquire%20about%20testing%20services." class="btn-enquire" target="_blank" rel="noopener noreferrer">Enquire Now</a>
       <a href="#contact" class="btn-contact">Contact Us</a>
     </div>
   </div>
@@ -350,11 +428,11 @@ a{text-decoration:none}
         <p class="ec-footer-description">EduChroma Analyticals is dedicated to analytical training, laboratory services, research support and industry-oriented skill development for science and life science students.</p>
 
         <div class="ec-footer-socials">
-          <a href="https://www.linkedin.com/in/educhroma-analytical-training-and-service-centre-83373b303/" target="_blank" aria-label="LinkedIn">in</a>
-          <a href="https://www.instagram.com/educhroma_analyticals/" target="_blank" aria-label="Instagram">ig</a>
-          <a href="https://www.youtube.com/@educhroma_analyticals" target="_blank" aria-label="YouTube">▶</a>
-          <a href="https://www.facebook.com/share/1EArM2Vrqc/" target="_blank" aria-label="Facebook">f</a>
-          <a href="https://wa.me/918141108657" target="_blank" aria-label="WhatsApp">wa</a>
+          <a href="https://www.linkedin.com/in/educhroma-analytical-training-and-service-centre-83373b303/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+          <a href="https://www.instagram.com/educhroma_analyticals/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
+          <a href="https://www.youtube.com/@educhroma_analyticals" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
+          <a href="https://www.facebook.com/share/1EArM2Vrqc/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+          <a href="https://wa.me/918141108657" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">wa</a>
         </div>
       </div>
 
@@ -365,8 +443,8 @@ a{text-decoration:none}
           <li><a href="about.html">About Us</a></li>
           <li><a href="training.html">Training Programmes</a></li>
           <li><a href="testing.html">Testing Services</a></li>
-          <li><a href="index.html#research">Research</a></li>
-          <li><a href="index.html#gallery">Gallery</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
           <li><a href="index.html#contact">Contact Us</a></li>
         </ul>
       </div>
@@ -386,11 +464,11 @@ a{text-decoration:none}
       <div>
         <h3 class="ec-footer-heading">Research Support</h3>
         <ul class="ec-footer-links">
-          <li><a href="index.html#research">Project Guidance</a></li>
-          <li><a href="index.html#research">Thesis Support</a></li>
-          <li><a href="index.html#research">HPLC Analysis</a></li>
-          <li><a href="index.html#research">Research Training</a></li>
-          <li><a href="index.html#research">Analytical Consultation</a></li>
+          <li><a href="research.html">Project Guidance</a></li>
+          <li><a href="research.html">Thesis Support</a></li>
+          <li><a href="research.html">HPLC Analysis</a></li>
+          <li><a href="research.html">Research Training</a></li>
+          <li><a href="research.html">Analytical Consultation</a></li>
         </ul>
       </div>
 
@@ -414,7 +492,7 @@ a{text-decoration:none}
 
         <div class="ec-footer-contact-item">
           <span class="ec-contact-icon">🌐</span>
-          <a href="https://www.educhroma.com" target="_blank">www.educhroma.com</a>
+          <a href="https://www.educhroma.com" target="_blank" rel="noopener noreferrer">www.educhroma.com</a>
         </div>
 
         <div class="ec-footer-contact-item">
@@ -430,7 +508,7 @@ a{text-decoration:none}
         <h3>Let's Build Your Analytical Skills!</h3>
         <p>Connect with EduChroma Analyticals for training, testing services and research support.</p>
       </div>
-      <a href="https://wa.me/918141108657" target="_blank">CONNECT ON WHATSAPP →</a>
+      <a href="https://wa.me/918141108657" target="_blank" rel="noopener noreferrer">CONNECT ON WHATSAPP →</a>
     </div>
 
     <div class="ec-footer-bottom">
@@ -444,16 +522,23 @@ a{text-decoration:none}
   </div>
 </footer>
 
-<script>
-function toggleEcMenu(){
-  document.getElementById('ecNavLinks').classList.toggle('show');
-}
+<a class="ec-floating-wa" href="https://wa.me/918141108657?text=Hello%20EduChroma%2C%20I%20would%20like%20more%20information." target="_blank" rel="noopener noreferrer" aria-label="Chat with EduChroma on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3C8.85 3 3.02 8.75 3.02 15.84c0 2.26.6 4.47 1.75 6.4L3 29l6.96-1.8a13.1 13.1 0 0 0 6.05 1.48h.01c7.17 0 13-5.75 13-12.84A12.7 12.7 0 0 0 16.02 3zm0 23.5c-1.87 0-3.7-.5-5.3-1.44l-.38-.22-4.13 1.07 1.1-4-.25-.4a10.55 10.55 0 0 1-1.62-5.67c0-5.82 4.75-10.55 10.58-10.55 2.82 0 5.47 1.1 7.46 3.1a10.45 10.45 0 0 1 3.1 7.45c0 5.83-4.75 10.56-10.56 10.56zm5.8-7.9c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.52-.16-.74.16-.22.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.58-1.58-.95-.84-1.59-1.87-1.78-2.19-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.74-1.77-1.02-2.43-.27-.64-.55-.55-.75-.56h-.64c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.7s1.17 3 1.33 3.35c.16.21 2.3 3.5 5.57 4.9.78.33 1.39.53 1.86.68.78.25 1.49.21 2.05.13.63-.1 1.9-.77 2.17-1.51.27-.75.27-1.39.19-1.52-.08-.14-.3-.22-.62-.38z"/></svg>
+</a>
 
-document.querySelectorAll('#ecNavLinks a').forEach(function(link){
-  link.addEventListener('click',function(){
-    document.getElementById('ecNavLinks').classList.remove('show');
-  });
-});
+<script>
+function ecToggleNav(){
+  const nav=document.getElementById('ecNavLinks');
+  const btn=document.querySelector('.ec-nav-toggle');
+  const open=nav.classList.toggle('ec-open');
+  btn.setAttribute('aria-expanded',String(open));
+  btn.textContent=open?'×':'☰';
+}
+document.querySelectorAll('#ecNavLinks a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('ecNavLinks').classList.remove('ec-open');
+  const btn=document.querySelector('.ec-nav-toggle');
+  btn.setAttribute('aria-expanded','false'); btn.textContent='☰';
+}));
 </script>
 
 </body>
