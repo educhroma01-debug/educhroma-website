@@ -95,3 +95,1525 @@ body { margin: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; colo
   .ec-nav-links.ec-open { display: flex; }
   .ec-nav-links a { padding: 12px 5px; font-size: 13px; }
   .ec-nav-links a.ec-active::after { display: none; }
+  .ec-nav-links a.ec-active { background: #eaf8f8; border-radius: 8px; padding-left: 10px; }
+  .ec-nav-links .ec-nav-cta { margin-top: 8px; text-align: center; }
+}
+
+/* GALLERY ISOLATED CSS */
+
+.g-page,
+.g-page * { box-sizing: border-box; }
+
+.g-page {
+  width: 100%;
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  color: #17364c;
+  overflow: hidden;
+}
+
+.g-page a { text-decoration: none; }
+
+/* HERO */
+
+.g-hero {
+  width: 100%;
+  min-height: 260px;
+  padding: 35px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background:
+    linear-gradient(90deg,rgba(6,26,56,.94),rgba(6,26,56,.72)),
+    url('https://drive.google.com/thumbnail?id=1Ff0lI3Q3ZyUQFJ3YN10MS4tWJw57VQ2R&sz=w1600')
+    center/cover no-repeat;
+  border-top: 5px solid #16c4b5;
+  border-bottom: 5px solid #16c4b5;
+  color: #fff;
+}
+
+.g-hero-content { max-width: 550px; }
+
+.g-hero-content h1 {
+  font-size: clamp(34px,4vw,50px);
+  font-weight: 800;
+  margin: 0 0 10px;
+  color: #fff;
+}
+
+.g-hero-content h3 {
+  font-size: clamp(15px,1.8vw,21px);
+  color: #16c4b5;
+  margin: 0 0 13px;
+}
+
+.g-hero-content p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #dce8f4;
+  margin: 0;
+}
+
+.g-stats {
+  display: grid;
+  grid-template-columns: repeat(4,110px);
+  gap: 12px;
+}
+
+.g-stat {
+  min-height: 125px;
+  background: #fff;
+  color: #061a38;
+  border-radius: 11px;
+  padding: 13px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,.2);
+}
+
+.g-stat-icon { font-size: 23px; margin-bottom: 5px; }
+
+.g-stat h2 {
+  font-size: 20px;
+  margin: 0 0 5px;
+  color: #061a38;
+}
+
+.g-stat p {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  color: #4a5568;
+}
+
+/* GALLERY */
+
+.g-gallery-section {
+  width: 100%;
+  max-width: 1450px;
+  margin: auto;
+  padding: 45px 25px 65px;
+}
+
+.g-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.g-topline {
+  color: #078b91;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.g-heading h2 {
+  font-size: clamp(38px,5vw,58px);
+  line-height: 1.1;
+  margin: 14px 0;
+  color: #142f46;
+  font-weight: 900;
+}
+
+.g-heading h2 span { color: #078b91; }
+
+.g-heading p {
+  color: #718096;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* FILTERS */
+
+.g-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0 32px;
+}
+
+.g-filter-btn {
+  border: 1px solid #e0e8ed;
+  background: #fff;
+  color: #28475d;
+  padding: 11px 22px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.g-filter-btn:hover,
+.g-filter-btn.g-selected {
+  background: #087f8c;
+  border-color: #087f8c;
+  color: #fff;
+  box-shadow: 0 7px 18px rgba(8,127,140,.2);
+}
+
+/* PHOTO GRID */
+
+.g-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 22px;
+}
+
+.g-card {
+  height: 330px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #eaf0f4;
+  cursor: pointer;
+  box-shadow: 0 7px 22px rgba(20,45,65,.09);
+}
+
+.g-card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.g-card:hover img { transform: scale(1.06); }
+
+.g-card-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 25px 15px 13px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  background: linear-gradient(transparent,rgba(0,0,0,.65));
+}
+
+.g-empty {
+  grid-column: 1/-1;
+  padding: 35px;
+  text-align: center;
+  color: #687b8a;
+}
+
+/* LIGHTBOX */
+
+.g-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(3,12,22,.96);
+  align-items: center;
+  justify-content: center;
+  padding: 55px 65px;
+}
+
+.g-lightbox.g-open { display: flex; }
+
+.g-lightbox img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.g-lb-button {
+  position: absolute;
+  border: 0;
+  color: #fff;
+  background: rgba(255,255,255,.16);
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.g-lb-close {
+  top: 18px;
+  right: 25px;
+  width: 44px;
+  height: 44px;
+  font-size: 30px;
+  border-radius: 50%;
+}
+
+.g-lb-prev,
+.g-lb-next {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 58px;
+  font-size: 25px;
+}
+
+.g-lb-prev { left: 15px; }
+.g-lb-next { right: 15px; }
+
+/* SOCIAL MEDIA */
+
+.g-social {
+  width: 100%;
+  padding: 65px 7%;
+  display: grid;
+  grid-template-columns: 1fr .85fr;
+  gap: 50px;
+  align-items: center;
+  background: #f7f9fc;
+}
+
+.g-social-info { max-width: 560px; }
+
+.g-small-heading {
+  color: #087e9c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.g-social-info h2 {
+  font-size: clamp(30px,4vw,45px);
+  line-height: 1.15;
+  margin: 15px 0;
+  color: #17253b;
+}
+
+.g-social-description {
+  color: #657287;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.g-social-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  margin: 13px 0;
+  border: 1px solid #e5eaf0;
+  border-radius: 13px;
+  color: #17253b;
+  background: #fff;
+  transition: .25s;
+}
+
+.g-social-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #17253b12;
+}
+
+.g-social-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  font-weight: bold;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.g-insta { background: linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7); }
+.g-linkedin { background: #0a66c2; }
+.g-youtube { background: #e62117; }
+
+.g-social-label strong,
+.g-social-label small { display: block; }
+
+.g-social-label strong { font-size: 15px; }
+
+.g-social-label small {
+  margin-top: 4px;
+  color: #7b8797;
+  font-size: 12px;
+}
+
+.g-social-arrow {
+  margin-left: auto;
+  font-size: 20px;
+}
+
+/* PHONE MOCKUP */
+
+.g-phone-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.g-phone {
+  width: 275px;
+  height: 510px;
+  padding: 10px;
+  border: 7px solid #17202d;
+  border-radius: 36px;
+  background: #111b28;
+  box-shadow: 0 25px 55px #14253a30;
+  overflow: hidden;
+}
+
+.g-phone-screen {
+  height: 100%;
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  position: relative;
+}
+
+.g-phone-slide {
+  position: absolute;
+  inset: 0;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  opacity: 0;
+  animation: gPhoneShow 12s infinite;
+}
+
+.g-phone-slide:nth-child(1) {
+  background: linear-gradient(145deg,#101a31,#087e9c);
+  animation-delay: 0s;
+}
+
+.g-phone-slide:nth-child(2) {
+  background: linear-gradient(145deg,#123b65,#0a66c2);
+  animation-delay: 4s;
+}
+
+.g-phone-slide:nth-child(3) {
+  background: linear-gradient(145deg,#681c24,#e62117);
+  animation-delay: 8s;
+}
+
+.g-phone-slide strong {
+  font-size: 25px;
+  margin: 15px 0;
+}
+
+.g-phone-slide p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.g-phone-circle {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #fff;
+  color: #087e9c;
+  display: grid;
+  place-items: center;
+  font-size: 29px;
+  font-weight: 900;
+}
+
+.g-phone-slide a {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 22px;
+  background: #fff;
+  color: #12324b;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@keyframes gPhoneShow {
+  0%,28% { opacity: 1; }
+  33%,100% { opacity: 0; }
+}
+
+.g-phone-caption {
+  margin-top: 17px;
+  color: #64758b;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* CAREER BANNER */
+
+.g-career {
+  width: 100%;
+  padding: 60px 5%;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 40px;
+  background: linear-gradient(120deg,#102b43,#087e9c);
+  color: #fff;
+}
+
+.g-career-image {
+  width: 100%;
+  background: #fff;
+  padding: 8px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px #001c2b50;
+}
+
+.g-career-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.g-career-content { max-width: 650px; }
+
+.g-career-tag {
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  color: #9de8ed;
+}
+
+.g-career-content h2 {
+  font-size: clamp(32px,4vw,48px);
+  line-height: 1.2;
+  margin: 15px 0 20px;
+  color: #fff;
+}
+
+.g-career-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #e1edf2;
+  margin-bottom: 25px;
+}
+
+.g-career-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.g-career-btn {
+  display: inline-block;
+  padding: 14px 19px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.g-career-btn:hover { transform: translateY(-3px); }
+
+.g-whatsapp { background: #25d366; color: #073c20; }
+.g-contact { background: #fff; color: #12324b; }
+.g-brochure { background: #f3b94c; color: #17253b; }
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+  .g-stats { grid-template-columns: repeat(2,110px); }
+  .g-hero { flex-wrap: wrap; }
+}
+
+@media(max-width:800px) {
+  .g-hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 35px 18px;
+  }
+
+  .g-hero-content { max-width: 100%; }
+
+  .g-stats {
+    grid-template-columns: repeat(4,minmax(65px,110px));
+    justify-content: center;
+    width: 100%;
+  }
+
+  .g-stat { min-height: 110px; }
+  .g-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+
+  .g-social {
+    grid-template-columns: 1fr;
+    padding: 45px 22px;
+    gap: 35px;
+  }
+
+  .g-social-info { max-width: 100%; }
+
+  .g-career {
+    grid-template-columns: 1fr;
+    padding: 40px 20px;
+  }
+}
+
+@media(max-width:560px) {
+  .g-stats {
+    grid-template-columns: repeat(2,minmax(100px,125px));
+  }
+
+  .g-gallery-section { padding: 30px 13px 45px; }
+  .g-grid { grid-template-columns: 1fr; gap: 16px; }
+  .g-card { height: 285px; }
+
+  .g-filter-btn {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .g-lightbox { padding: 55px 12px; }
+  .g-lightbox img { max-height: 75vh; }
+  .g-lb-prev { left: 4px; }
+  .g-lb-next { right: 4px; }
+
+  .g-career-buttons { flex-direction: column; }
+
+  .g-career-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .g-phone-slide { animation: none; }
+  .g-phone-slide:first-child { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INDEX PAGE EXACT NAVIGATION HEADER -->
+<header class="ec-site-header">
+  <div class="ec-nav-wrap">
+    <a class="ec-brand" href="index.html#home" aria-label="EduChroma Analyticals Home">
+      <img src="https://lh3.googleusercontent.com/d/1thN-5rWyCKQo5sAtCncxybJRNWt0dPy-" alt="EduChroma Analyticals logo">
+    </a>
+    <button class="ec-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" onclick="ecToggleNav()">☰</button>
+    <nav class="ec-nav-links" id="ecSiteNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="training.html">Training</a>
+      <a href="testing.html">Testing Services</a>
+      <a href="research.html">Research</a>
+      <a href="gallery.html" class="ec-active" aria-current="page">Gallery</a>
+      <a class="ec-nav-cta" href="https://wa.me/918141108657?text=Hello%20EduChroma%2C%20I%20would%20like%20more%20information." target="_blank" rel="noopener noreferrer">Contact Us ↗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="g-page">
+
+<!-- HERO -->
+<section class="g-hero">
+  <div class="g-hero-content">
+    <h1>Our Gallery</h1>
+    <h3>Moments of Learning, Innovation &amp; Excellence</h3>
+    <p>
+      Explore glimpses of our laboratory, training programs,
+      events, workshops, and student achievements.
+    </p>
+  </div>
+
+  <div class="g-stats">
+    <div class="g-stat">
+      <div class="g-stat-icon">🖼️</div>
+      <h2>50+</h2>
+      <p>Events &amp; Workshops</p>
+    </div>
+    <div class="g-stat">
+      <div class="g-stat-icon">👥</div>
+      <h2>500+</h2>
+      <p>Students Trained</p>
+    </div>
+    <div class="g-stat">
+      <div class="g-stat-icon">🧪</div>
+      <h2>20+</h2>
+      <p>Collaborations</p>
+    </div>
+    <div class="g-stat">
+      <div class="g-stat-icon">🏆</div>
+      <h2>100+</h2>
+      <p>Achievements</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="g-gallery-section">
+
+  <div class="g-heading">
+    <div class="g-topline">EDUCHROMA ANALYTICALS • GALLERY</div>
+    <h2>Our <span>Gallery</span></h2>
+    <p>Explore our laboratory, training activities, workshops and student experiences.</p>
+  </div>
+
+  <div class="g-filters">
+    <button class="g-filter-btn g-selected" data-filter="lab">Laboratory</button>
+    <button class="g-filter-btn" data-filter="training">Training</button>
+    <button class="g-filter-btn" data-filter="workshop">Workshops</button>
+    <button class="g-filter-btn" data-filter="student">Students</button>
+  </div>
+
+  <div class="g-grid" id="gGalleryGrid">
+    <div class="g-empty">Loading gallery photos...</div>
+  </div>
+
+</section>
+
+<!-- LIGHTBOX -->
+<div class="g-lightbox" id="gLightbox">
+  <button class="g-lb-button g-lb-close" id="gLbClose" aria-label="Close">&times;</button>
+  <button class="g-lb-button g-lb-prev" id="gLbPrev" aria-label="Previous">&#10094;</button>
+  <img id="gLightboxImage" src="" alt="EduChroma Gallery Photo">
+  <button class="g-lb-button g-lb-next" id="gLbNext" aria-label="Next">&#10095;</button>
+</div>
+
+<!-- SOCIAL MEDIA -->
+<section class="g-social">
+
+  <div class="g-social-info">
+    <span class="g-small-heading">CONNECT WITH US</span>
+    <h2>Stay Connected With EduChroma</h2>
+
+    <p class="g-social-description">
+      Follow EduChroma Analyticals for updates on HPLC training,
+      analytical services, practical learning and career opportunities.
+    </p>
+
+    <a class="g-social-item"
+       href="https://www.instagram.com/educhroma_analyticals/"
+       target="_blank" rel="noopener noreferrer">
+      <span class="g-social-icon g-insta">◎</span>
+      <span class="g-social-label">
+        <strong>Instagram</strong>
+        <small>@educhroma_analyticals</small>
+      </span>
+      <span class="g-social-arrow">↗</span>
+    </a>
+
+    <a class="g-social-item"
+       href="https://www.linkedin.com/in/educhroma-analytical-training-and-service-centre-83373b303/"
+       target="_blank" rel="noopener noreferrer">
+      <span class="g-social-icon g-linkedin">in</span>
+      <span class="g-social-label">
+        <strong>LinkedIn</strong>
+        <small>EduChroma Analyticals</small>
+      </span>
+      <span class="g-social-arrow">↗</span>
+    </a>
+
+    <a class="g-social-item"
+       href="https://www.youtube.com/@educhroma_analyticals"
+       target="_blank" rel="noopener noreferrer">
+      <span class="g-social-icon g-youtube">▶</span>
+      <span class="g-social-label">
+        <strong>YouTube</strong>
+        <small>EduChroma Analyticals</small>
+      </span>
+      <span class="g-social-arrow">↗</span>
+    </a>
+
+    <p style="color:#8491a1;font-size:12px;margin-top:20px;">
+      Discover • Learn • Connect
+    </p>
+  </div>
+
+  <div class="g-phone-area">
+    <div class="g-phone">
+      <div class="g-phone-screen">
+
+        <div class="g-phone-slide">
+          <div class="g-phone-circle">EC</div>
+          <strong>EDUCHROMA</strong>
+          <p>Unlock Skills, Analyse Success</p>
+          <a href="https://www.instagram.com/educhroma_analyticals/"
+             target="_blank" rel="noopener noreferrer">Follow Instagram</a>
+        </div>
+
+        <div class="g-phone-slide">
+          <div class="g-phone-circle">in</div>
+          <strong>LinkedIn</strong>
+          <p>Analytical Training &amp; Service Centre</p>
+          <a href="https://www.linkedin.com/in/educhroma-analytical-training-and-service-centre-83373b303/"
+             target="_blank" rel="noopener noreferrer">View Profile</a>
+        </div>
+
+        <div class="g-phone-slide">
+          <div class="g-phone-circle">▶</div>
+          <strong>YouTube</strong>
+          <p>HPLC Training • Laboratory • Practical Learning</p>
+          <a href="https://www.youtube.com/@educhroma_analyticals"
+             target="_blank" rel="noopener noreferrer">Subscribe</a>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="g-phone-caption">DISCOVER • LEARN • CONNECT</div>
+  </div>
+
+</section>
+
+<!-- CAREER BANNER -->
+<section class="g-career">
+
+  <div class="g-career-image">
+    <img
+      src="https://drive.google.com/thumbnail?id=1vgK22ggF7if6FZVZQxT_VMJlns7ykxJg&sz=w1600"
+      alt="EduChroma Student Practical Training"
+      loading="lazy">
+  </div>
+
+  <div class="g-career-content">
+    <span class="g-career-tag">YOUR FUTURE STARTS HERE</span>
+
+    <h2>Ready to Build Your Scientific Career?</h2>
+
+    <p>
+      Develop practical laboratory skills, gain hands-on industrial
+      experience and prepare yourself for opportunities in the
+      pharmaceutical, biotechnology and analytical industries.
+    </p>
+
+    <div class="g-career-buttons">
+      <a href="https://wa.me/918141108657"
+         target="_blank" rel="noopener noreferrer"
+         class="g-career-btn g-whatsapp">Enroll Now</a>
+
+      <a href="tel:8141108657"
+         class="g-career-btn g-contact">Contact Us</a>
+
+      <a href="https://drive.google.com/uc?export=download&id=1hla6JcGzt-FS-MCyQ36l37cBH8bNeZHQ"
+         target="_blank" rel="noopener noreferrer"
+         class="g-career-btn g-brochure">Download Brochure</a>
+    </div>
+  </div>
+
+</section>
+
+</div>
+
+<script>
+/* GALLERY JAVASCRIPT */
+
+(function () {
+
+  const photos = [
+
+    /* LABORATORY */
+    ["1KVb-kc5pII70MDVifIgl3YayxtrhLd67","lab"],
+    ["1XqvKSONwermVEO7YVTYlQmmTUdURp7mM","lab"],
+    ["1utzfEJguN4roFGE9GoICackFAeG12Cxn","lab"],
+    ["1La0VZvJhtg0DnnYnwcXiP6YGCMiciRVb","lab"],
+    ["1arBCNuUtYxaaqpGt5cttAcaS5k28aRXC","lab"],
+    ["1xCAlb10wSY1ONrvP6Evydrr2KK1wpiBw","lab"],
+    ["17c10ee_YImSpdni7GPEDdpDYBgYDxZei","lab"],
+    ["1xxt5gqy06wm0dwnYACsDIfip4QYZFqwm","lab"],
+    ["1Ft_kgYAAwFTidDsSoPSdmqpzcvSEReBZ","lab"],
+    ["14uTmOiPVJpi3HBeVH9dUzFqDFTz4PgkF","lab"],
+    ["1q4qqUGq49fU8WUgLpQdIFmxd1Td48qZb","lab"],
+    ["1KK4HPL52_bbYDStFDDYffK3UDznJVMtx","lab"],
+
+    /* TRAINING */
+    ["17tsK9WVA19EIdhgpqCmBZsjYtIF9odi3","training"],
+    ["1WbQo4fLcECwn6JkVj2EHxFB91mw1rwqw","training"],
+    ["1W_mOuInaa5kVplUzPSZSY8B2cEym04H1","training"],
+    ["1SIry7zLTgxD6O0jw038bBdarJOX1rtcv","training"],
+    ["13-m0vb9i8HGRObnN94AiIxL6sHBTEHRJ","training"],
+    ["1mY6S4Ac6tvlZNdyRIRbrJXB7Dg125cBW","training"],
+    ["1VHtl4igxbACZRbRaz1z4Be4oWO_-g6Nh","training"],
+    ["1rOnP-Hy2UG_O80tLNUTBOK9c5U1jY2FZ","training"],
+    ["1tn9hjcwQZIY_LRD3MWZQmFBo2Vp6hj9R","training"],
+
+    /* WORKSHOPS */
+    ["1tg7wsI6pg4uYhl0i5_U9wrhKJtFCrLSQ","workshop"],
+    ["1j5d_sRfWfMlCuhCsXnjctxBfV3mP6QlR","workshop"],
+    ["1lIPYQuHgorHJa3J8uNj48Pan-GWimrUg","workshop"],
+    ["13hEHc4WUUdbAn3fT6i3PZfB2YTT2H7BV","workshop"],
+    ["19QOogYFK4FBbSTKw7d3mqQbeMYPpliqV","workshop"],
+    ["1QC-2u2G2ail43tfj-_pxtVTEUEjrHGfh","workshop"],
+    ["1fPytpFQmTDU5D7Q_t-MrKIjWQygooz78","workshop"],
+    ["1ZttD8els9SYN7rxK_HOocLslGZ8qEE6w","workshop"],
+    ["1b43nsVsgRXbimGvqphAuXTy_HQPkt6AO","workshop"],
+    ["1CPnP0nH2StpNZsqtkgqf7F0FWZyAXKYL","workshop"],
+
+    /* STUDENTS */
+    ["1Tf_GVVsrGbMB1WME764lS1ryuxCDL2k8","student"],
+    ["1HQagwa5Kl4CJ57P41so91QH0DEtsifXY","student"],
+    ["11M7CgL4RtHcgTuFnm_Mgpzfn-d3oGi5y","student"],
+    ["1KtXJVdhIthOWZZFMWmcp1x3VjrzBpg0H","student"],
+    ["1UH1JXv2qunhbFHCPurDU6rO70nz34sgv","student"],
+    ["1bkQiy42mGS9yx8deySZMDV2Ojm_fCX9P","student"],
+    ["1vfUBR2fj8qCtLRnwHvvNKlHd4JAk78K8","student"],
+    ["1kAv4V9npC45NMAv0ohH1k8JXELaOkw7H","student"],
+    ["12GDBDL1CFW7JoxfxpXNpkWR4AvDgYIDN","student"],
+    ["1P1BsaNoVucF_c5-b6zkycaVIkIQA1sXw","student"],
+    ["1WzSc4fnolnJWdavcMofQ0F_nPLYTFUZI","student"],
+    ["1YY39zMX7jrDw33Q5EMMWP7E6xEgU6ejo","student"],
+    ["1NZcxSC28URznQzZmgma9KCdBDYdv9Lo7","student"],
+    ["14JjjOpLd4s5LCmO_X-ExJx8KlaqEaIDw","student"],
+    ["13MeIkTXUdf7KiavYX0D9ZXqM2c7hD0Ag","student"]
+
+  ];
+
+  const grid = document.getElementById("gGalleryGrid");
+  const lightbox = document.getElementById("gLightbox");
+  const lightboxImage = document.getElementById("gLightboxImage");
+
+  let currentPhotos = [];
+  let currentIndex = 0;
+
+  function getImageUrl(id) {
+    return "https://drive.google.com/thumbnail?id=" +
+      encodeURIComponent(id) + "&sz=w1200";
+  }
+
+  function renderGallery(category) {
+
+    currentPhotos = photos.filter(photo => photo[1] === category);
+    grid.innerHTML = "";
+
+    if (!currentPhotos.length) {
+      grid.innerHTML = '<div class="g-empty">No photos found in this category.</div>';
+      return;
+    }
+
+    currentPhotos.forEach((photo,index) => {
+
+      const card = document.createElement("div");
+      card.className = "g-card";
+
+      const img = document.createElement("img");
+      img.src = getImageUrl(photo[0]);
+      img.alt = "EduChroma " + category + " photo";
+      img.loading = index < 6 ? "eager" : "lazy";
+
+      img.onerror = function () {
+        if (!this.dataset.fallback) {
+          this.dataset.fallback = "yes";
+          this.src = "https://drive.google.com/uc?export=view&id=" +
+            encodeURIComponent(photo[0]);
+        } else {
+          this.style.display = "none";
+          card.style.background = "#dce8ed";
+          card.innerHTML +=
+            '<div style="padding:25px;text-align:center;color:#345;">Photo unavailable<br><small>Check Google Drive sharing permission</small></div>';
+        }
+      };
+
+      const label = document.createElement("div");
+      label.className = "g-card-label";
+      label.textContent =
+        category === "lab" ? "Laboratory" :
+        category === "training" ? "Training Programme" :
+        category === "workshop" ? "Workshop" : "Student Activities";
+
+      card.appendChild(img);
+      card.appendChild(label);
+
+      card.addEventListener("click", function () {
+        openLightbox(index);
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  function openLightbox(index) {
+    currentIndex = index;
+    showLightboxPhoto();
+    lightbox.classList.add("g-open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function showLightboxPhoto() {
+    const photo = currentPhotos[currentIndex];
+    if (photo) {
+      lightboxImage.src = getImageUrl(photo[0]);
+    }
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("g-open");
+    lightboxImage.src = "";
+    document.body.style.overflow = "";
+  }
+
+  function nextPhoto() {
+    if (!currentPhotos.length) return;
+    currentIndex = (currentIndex + 1) % currentPhotos.length;
+    showLightboxPhoto();
+  }
+
+  function previousPhoto() {
+    if (!currentPhotos.length) return;
+    currentIndex =
+      (currentIndex - 1 + currentPhotos.length) % currentPhotos.length;
+    showLightboxPhoto();
+  }
+
+  document.querySelectorAll(".g-filter-btn").forEach(button => {
+    button.addEventListener("click", function () {
+
+      document.querySelectorAll(".g-filter-btn").forEach(btn => {
+        btn.classList.remove("g-selected");
+      });
+
+      this.classList.add("g-selected");
+      renderGallery(this.dataset.filter);
+
+    });
+  });
+
+  document.getElementById("gLbClose").addEventListener("click", closeLightbox);
+  document.getElementById("gLbNext").addEventListener("click", nextPhoto);
+  document.getElementById("gLbPrev").addEventListener("click", previousPhoto);
+
+  lightbox.addEventListener("click", function(event) {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", function(event) {
+    if (!lightbox.classList.contains("g-open")) return;
+
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowRight") nextPhoto();
+    if (event.key === "ArrowLeft") previousPhoto();
+  });
+
+  renderGallery("lab");
+
+})();
+</script>
+
+<!-- =========================================
+     EDUCHROMA ANALYTICALS – PREMIUM FOOTER
+========================================= -->
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+.ec-footer,
+.ec-footer * {
+  box-sizing: border-box;
+}
+
+.ec-footer {
+  --navy: #071b35;
+  --navy2: #0d2c4d;
+  --teal: #12b8ad;
+  --muted: #b9c9da;
+
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 65px 6% 22px;
+  color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(18,184,173,.16), transparent 28%),
+    radial-gradient(circle at 90% 80%, rgba(35,111,174,.20), transparent 30%),
+    linear-gradient(135deg, #06172c, #0b2949 55%, #06172c);
+}
+
+.ec-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #12b8ad, #65e3d8, transparent);
+}
+
+.ec-footer-container {
+  max-width: 1400px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.ec-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.15fr 1fr 1.35fr;
+  gap: 38px;
+}
+
+.ec-footer-brand img {
+  width: 175px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  padding: 7px;
+  border-radius: 10px;
+  margin-bottom: 17px;
+}
+
+.ec-footer-tagline {
+  color: #62e0d5;
+  font-weight: 800;
+  font-size: 14px;
+  margin: 0 0 12px;
+  letter-spacing: .3px;
+}
+
+.ec-footer-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0 0 20px;
+}
+
+.ec-footer-heading {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  margin: 5px 0 22px;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.ec-footer-heading::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 35px;
+  height: 3px;
+  border-radius: 5px;
+  background: var(--teal);
+}
+
+.ec-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ec-footer-links li {
+  margin: 0 0 13px;
+}
+
+.ec-footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12.5px;
+  transition: .25s ease;
+}
+
+.ec-footer-links a:hover {
+  color: #62e0d5;
+  padding-left: 5px;
+}
+
+.ec-footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.ec-footer-contact-item .ec-contact-icon {
+  color: #55ded2;
+  font-size: 17px;
+  min-width: 20px;
+}
+
+.ec-footer-contact-item a {
+  color: var(--muted);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.ec-footer-contact-item a:hover {
+  color: #62e0d5;
+}
+
+.ec-footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.ec-footer-socials a {
+  width: 37px;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255,255,255,.07);
+  text-decoration: none;
+  transition: .3s ease;
+}
+
+.ec-footer-socials a:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #06243a;
+  transform: translateY(-5px);
+}
+
+.ec-footer-socials svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.ec-footer-cta {
+  margin-top: 45px;
+  padding: 23px 27px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 15px;
+  background: linear-gradient(110deg, rgba(18,184,173,.15), rgba(255,255,255,.045));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.ec-footer-cta h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.ec-footer-cta p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.ec-footer-cta a {
+  display: inline-block;
+  background: var(--teal);
+  color: #06243a;
+  padding: 12px 22px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: .3s;
+}
+
+.ec-footer-cta a:hover {
+  background: #65e3d8;
+  transform: translateY(-2px);
+}
+
+.ec-footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.13);
+  margin-top: 35px;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ec-footer-bottom p {
+  color: #9eb2c8;
+  font-size: 11px;
+  margin: 0;
+}
+
+.ec-footer-bottom-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.ec-footer-bottom-links a {
+  color: #9eb2c8;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.ec-footer-bottom-links a:hover {
+  color: #62e0d5;
+}
+
+@media(max-width:1100px) {
+  .ec-footer-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px 25px;
+  }
+}
+
+@media(max-width:700px) {
+  .ec-footer {
+    padding: 45px 22px 20px;
+  }
+
+  .ec-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 20px;
+  }
+
+  .ec-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .ec-footer-contact {
+    grid-column: 1 / -1;
+  }
+
+  .ec-footer-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .ec-footer-cta a {
+    width: 100%;
+    text-align: center;
+  }
+
+  .ec-footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .ec-footer-bottom-links {
+    justify-content: center;
+  }
+}
+
+@media(max-width:380px) {
+  .ec-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ec-footer-brand,
+  .ec-footer-contact {
+    grid-column: auto;
+  }
+}
+</style>
+
+<footer class="ec-footer">
+  <div class="ec-footer-container">
+
+    <div class="ec-footer-grid">
+
+      <!-- BRAND -->
+      <div class="ec-footer-brand">
+        <a href="index.html">
+          <img
+            src="https://lh3.googleusercontent.com/d/1thN-5rWyCKQo5sAtCncxybJRNWt0dPy-"
+            alt="EduChroma Analyticals Logo">
+        </a>
+
+        <p class="ec-footer-tagline">
+          Unlock Skills, Analyse Success.
+        </p>
+
+        <p class="ec-footer-description">
+          EduChroma Analyticals is dedicated to analytical
+          training, laboratory services, research support
+          and industry-oriented skill development for
+          science and life science students.
+        </p>
+
+        <div class="ec-footer-socials">
+
+          <!-- LINKEDIN -->
+          <a href="https://www.linkedin.com/in/educhroma-analytical-training-and-service-centre-83373b303/"
+             target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24">
+              <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8 18H5V9h3v9ZM6.5 7.73a1.73 1.73 0 1 1 0-3.46 1.73 1.73 0 0 1 0 3.46ZM19 18h-3v-4.37c0-1.04-.02-2.38-1.45-2.38-1.45 0-1.67 1.13-1.67 2.3V18h-3V9h2.88v1.23h.04c.4-.7 1.38-1.45 2.84-1.45 3.03 0 3.36 1.99 3.36 4.58V18Z"/>
+            </svg>
+          </a>
+
+          <!-- INSTAGRAM -->
+          <a href="https://www.instagram.com/educhroma_analyticals/"
+             target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7Zm0 2h10c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3Zm11 1.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/>
+            </svg>
+          </a>
+
+          <!-- YOUTUBE -->
+          <a href="https://www.youtube.com/@educhroma_analyticals"
+             target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+            </svg>
+          </a>
+
+          <!-- FACEBOOK -->
+          <a href="https://www.facebook.com/share/1EArM2Vrqc/"
+             target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24">
+              <path d="M13.5 22v-9h3l.45-3.5H13.5V7.27c0-1.01.28-1.7 1.73-1.7H17V2.44C16.69 2.4 15.63 2.3 14.4 2.3c-2.58 0-4.35 1.58-4.35 4.48V9.5H7V13h3.05v9h3.45Z"/>
+            </svg>
+          </a>
+
+          <!-- WHATSAPP -->
+          <a href="https://wa.me/918141108657"
+             target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24">
+              <path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.8 1.5h.1c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.5ZM12 21.9c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.9 9.9 0 1 1 8.4 4.6Zm5.4-7.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.2 3.2c.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.5Z"/>
+            </svg>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div>
+        <h3 class="ec-footer-heading">Quick Links</h3>
+        <ul class="ec-footer-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="training.html">Training Programmes</a></li>
+          <li><a href="testing.html">Testing Services</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- SERVICES -->
+      <div>
+        <h3 class="ec-footer-heading">Our Services</h3>
+        <ul class="ec-footer-links">
+          <li><a href="training.html">HPLC Training</a></li>
+          <li><a href="training.html">Industrial Training</a></li>
+          <li><a href="testing.html">HPLC Sample Testing</a></li>
+          <li><a href="testing.html">Analytical Services</a></li>
+          <li><a href="research.html">Method Development</a></li>
+          <li><a href="research.html">Method Validation</a></li>
+        </ul>
+      </div>
+
+      <!-- RESEARCH -->
+      <div>
+        <h3 class="ec-footer-heading">Research Support</h3>
+        <ul class="ec-footer-links">
+          <li><a href="research.html">Project Guidance</a></li>
+          <li><a href="research.html">Thesis Support</a></li>
+          <li><a href="research.html">HPLC Analysis</a></li>
+          <li><a href="research.html">Research Training</a></li>
+          <li><a href="research.html">Analytical Consultation</a></li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="ec-footer-contact">
+        <h3 class="ec-footer-heading">Contact Us</h3>
+
+        <div class="ec-footer-contact-item">
+          <span class="ec-contact-icon">📍</span>
+          <span>
+            TF-12,13, Sun Meelan,<br>
+            Behind Waghodia Check Post,<br>
+            NH-48, Waghodia Road,<br>
+            Vadodara, Gujarat - 390019
+          </span>
+        </div>
+
+        <div class="ec-footer-contact-item">
+          <span class="ec-contact-icon">☎</span>
+          <a href="tel:+918141108657">+91 81411 08657</a>
+        </div>
+
+        <div class="ec-footer-contact-item">
+          <span class="ec-contact-icon">✉</span>
+          <a href="mailto:educhroma01@gmail.com">
+            educhroma01@gmail.com
+          </a>
+        </div>
+
+        <div class="ec-footer-contact-item">
+          <span class="ec-contact-icon">🌐</span>
+          <a href="https://www.educhroma.com" target="_blank"
+             rel="noopener noreferrer">www.educhroma.com</a>
+        </div>
+
+        <div class="ec-footer-contact-item">
+          <span class="ec-contact-icon">◷</span>
+          <span>
+            Monday – Saturday<br>
+            9:30 AM – 6:30 PM<br>
+            Sunday: Closed
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CONTACT CTA -->
+    <div class="ec-footer-cta">
+      <div>
+        <h3>Let's Build Your Analytical Skills!</h3>
+        <p>
+          Connect with EduChroma Analyticals for training,
+          testing services and research support.
+        </p>
+      </div>
+
+      <a href="https://wa.me/918141108657"
+         target="_blank" rel="noopener noreferrer">
+        CONNECT ON WHATSAPP →
+      </a>
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="ec-footer-bottom">
+      <p>
+        © 2026 EduChroma Analyticals. All Rights Reserved.
+      </p>
+
+      <div class="ec-footer-bottom-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<a class="ec-floating-wa" href="https://wa.me/918141108657?text=Hello%20EduChroma%2C%20I%20would%20like%20more%20information." target="_blank" rel="noopener noreferrer" aria-label="Chat with EduChroma on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3C8.85 3 3.02 8.75 3.02 15.84c0 2.26.6 4.47 1.75 6.4L3 29l6.96-1.8a13.1 13.1 0 0 0 6.05 1.48h.01c7.17 0 13-5.75 13-12.84A12.7 12.7 0 0 0 16.02 3zm0 23.5c-1.87 0-3.7-.5-5.3-1.44l-.38-.22-4.13 1.07 1.1-4-.25-.4a10.55 10.55 0 0 1-1.62-5.67c0-5.82 4.75-10.55 10.58-10.55 2.82 0 5.47 1.1 7.46 3.1a10.45 10.45 0 0 1 3.1 7.45c0 5.83-4.75 10.56-10.56 10.56zm5.8-7.9c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.52-.16-.74.16-.22.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.58-1.58-.95-.84-1.59-1.87-1.78-2.19-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.74-1.77-1.02-2.43-.27-.64-.55-.55-.75-.56h-.64c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.7s1.17 3 1.33 3.35c.16.21 2.3 3.5 5.57 4.9.78.33 1.39.53 1.86.68.78.25 1.49.21 2.05.13.63-.1 1.9-.77 2.17-1.51.27-.75.27-1.39.19-1.52-.08-.14-.3-.22-.62-.38z"/></svg>
+</a>
+
+<script>
+function ecToggleNav(){
+  const nav=document.getElementById('ecSiteNav');
+  const btn=document.querySelector('.ec-nav-toggle');
+  const open=nav.classList.toggle('ec-open');
+  btn.setAttribute('aria-expanded',String(open));
+  btn.textContent=open?'×':'☰';
+}
+document.querySelectorAll('#ecSiteNav a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('ecSiteNav').classList.remove('ec-open');
+  const btn=document.querySelector('.ec-nav-toggle');
+  btn.setAttribute('aria-expanded','false'); btn.textContent='☰';
+}));
+</script>
+
+</body>
+</html>
