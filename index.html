@@ -43,6 +43,555 @@
   @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
 </head>
+
+<!-- EDUChroma VERTICAL ADMISSION POPUP -->
+<div id="admissionPopup" class="ecv-overlay">
+  <div class="ecv-card">
+
+    <button class="ecv-close" id="ecvClose" aria-label="Close">&times;</button>
+
+    <!-- BRAND -->
+    <div class="ecv-brand">
+      <img
+        src="https://drive.google.com/thumbnail?id=1thN-5rWyCKQo5sAtCncxybJRNWt0dPy-&sz=w500"
+        alt="EduChroma Logo"
+      >
+      <div class="ecv-brand-text">
+        <strong>EduChroma Analyticals</strong>
+        <span>Unlock Skills, Analyse Success</span>
+      </div>
+    </div>
+
+    <!-- IMAGE -->
+    <div class="ecv-image">
+      <img
+        src="https://drive.google.com/thumbnail?id=1HFKBiC1-lGh4T459ac67Aa2M9Qmxr--h&sz=w1000"
+        alt="Analytical Laboratory Scientist"
+      >
+      <div class="ecv-image-overlay"></div>
+
+      <div class="ecv-image-text">
+        <span>YOUR CAREER STARTS HERE</span>
+        <h2>Learn Practical Skills.</h2>
+        <h2 class="ecv-gold">Build Your Future.</h2>
+      </div>
+    </div>
+
+    <!-- ADMISSION CONTENT -->
+    <div class="ecv-content">
+
+      <div class="ecv-batch">
+        <span class="ecv-live-dot"></span>
+        NEW MONTHLY BATCH
+      </div>
+
+      <h1>Admissions <span>Open!</span></h1>
+
+      <div class="ecv-month" id="ecvMonth"></div>
+
+      <p class="ecv-description">
+        Get industry-oriented practical training in analytical sciences
+        with EduChroma Analyticals, Vadodara.
+      </p>
+
+      <div class="ecv-course-title">EXPLORE OUR TRAINING PROGRAMMES</div>
+
+      <div class="ecv-course-list">
+        <div class="ecv-course">
+          <span class="ecv-check">✓</span>
+          <div>
+            <strong>HPLC Training</strong>
+            <small>Hands-on instrument operation</small>
+          </div>
+        </div>
+
+        <div class="ecv-course">
+          <span class="ecv-check">✓</span>
+          <div>
+            <strong>QC–QA Training & Internship</strong>
+            <small>Practical quality control skills</small>
+          </div>
+        </div>
+
+        <div class="ecv-course">
+          <span class="ecv-check">✓</span>
+          <div>
+            <strong>Analytical Method Development</strong>
+            <small>Method development & validation</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHATSAPP -->
+      <a
+        class="ecv-whatsapp"
+        href="https://wa.me/918141108657?text=Hello%20EduChroma%2C%20I%20am%20interested%20in%20the%20monthly%20training%20batch.%20Please%20share%20details."
+        target="_blank"
+        rel="noopener"
+      >
+        <span class="ecv-wa-symbol">☏</span>
+        ENQUIRE ON WHATSAPP
+        <span class="ecv-wa-arrow">→</span>
+      </a>
+
+      <p class="ecv-seats">✦ Limited Seats Available</p>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="ecv-footer">
+      <div><span>✦</span> Expert Trainers</div>
+      <div><span>✓</span> Hands-on Practice</div>
+      <div><span>★</span> Certificate</div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+#admissionPopup,
+#admissionPopup * {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+.ecv-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(5,20,43,.78);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  animation: ecvFade .5s ease both;
+}
+
+.ecv-card {
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100vh - 28px);
+  overflow-y: auto;
+  position: relative;
+  border: 3px solid white;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 25px 75px rgba(0,0,0,.4);
+  animation: ecvEntrance .8s cubic-bezier(.16,1,.3,1) both;
+  scrollbar-width: thin;
+}
+
+.ecv-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: #173b64;
+  font-size: 25px;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0,0,0,.2);
+  transition: .3s;
+}
+
+.ecv-close:hover {
+  background: #e8a32c;
+  color: white;
+  transform: rotate(90deg);
+}
+
+/* BRAND */
+.ecv-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 12px 45px 10px 18px;
+  background: linear-gradient(120deg,#fff,#edf6ff);
+  animation: ecvUp .7s .2s both;
+}
+
+.ecv-brand img {
+  max-width: 125px;
+  max-height: 52px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.ecv-brand-text {
+  border-left: 1px solid #d4e2f0;
+  padding-left: 12px;
+}
+
+.ecv-brand-text strong {
+  display: block;
+  color: #173b64;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ecv-brand-text span {
+  display: block;
+  color: #8b744e;
+  font-size: 8px;
+}
+
+/* IMAGE */
+.ecv-image {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: #173b64;
+}
+
+.ecv-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  animation: ecvPhotoZoom 12s ease-in-out infinite alternate;
+}
+
+.ecv-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(5,22,45,.94),
+    rgba(5,22,45,.12) 85%
+  );
+}
+
+.ecv-image-text {
+  position: absolute;
+  left: 22px;
+  bottom: 17px;
+  color: white;
+  animation: ecvSlide .8s .4s both;
+}
+
+.ecv-image-text span {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: #ffd477;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.ecv-image-text h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.ecv-image-text .ecv-gold {
+  color: #ffd477;
+}
+
+/* CONTENT */
+.ecv-content {
+  padding: 19px 25px 16px;
+  text-align: center;
+  background: linear-gradient(140deg,#f0f8ff,#fff 60%,#edf6ff);
+}
+
+.ecv-batch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 25px;
+  background: #fff1d8;
+  color: #946015;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  animation: ecvUp .6s .35s both;
+}
+
+.ecv-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e8a12a;
+  animation: ecvDot 1.5s infinite;
+}
+
+.ecv-content h1 {
+  margin: 10px 0 4px;
+  color: #173b64;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 800;
+  animation: ecvUp .7s .45s both;
+}
+
+.ecv-content h1 span {
+  color: #d9951e;
+}
+
+.ecv-month {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 6px 14px;
+  border-radius: 5px;
+  border: 1px solid #d4e7f8;
+  background: #e5f2fd;
+  color: #244b76;
+  font-size: 12px;
+  font-weight: 700;
+  animation: ecvUp .7s .55s both;
+}
+
+.ecv-description {
+  max-width: 330px;
+  margin: 10px auto 14px;
+  color: #68798c;
+  font-size: 10px;
+  line-height: 1.7;
+  animation: ecvUp .7s .65s both;
+}
+
+.ecv-course-title {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #dce8f3;
+  color: #24476e;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  animation: ecvUp .7s .7s both;
+}
+
+/* COURSE LIST */
+.ecv-course-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.ecv-course {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 11px;
+  border: 1px solid #e4edf6;
+  border-radius: 8px;
+  background: rgba(255,255,255,.8);
+  transition: .25s;
+}
+
+.ecv-course:hover {
+  transform: translateX(4px);
+  border-color: #e3b45d;
+  box-shadow: 0 4px 12px rgba(25,60,100,.08);
+}
+
+.ecv-course:nth-child(1) { animation: ecvUp .6s .75s both; }
+.ecv-course:nth-child(2) { animation: ecvUp .6s .9s both; }
+.ecv-course:nth-child(3) { animation: ecvUp .6s 1.05s both; }
+
+.ecv-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 23px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #e3f3e9;
+  color: #20814a;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ecv-course strong {
+  display: block;
+  color: #304c69;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ecv-course small {
+  display: block;
+  margin-top: 2px;
+  color: #8492a1;
+  font-size: 8px;
+}
+
+/* WHATSAPP */
+.ecv-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 15px;
+  padding: 10px 13px;
+  border-radius: 8px;
+  background: linear-gradient(100deg,#147c49,#20a765);
+  color: white !important;
+  text-decoration: none !important;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  box-shadow: 0 6px 17px rgba(26,145,84,.25);
+  animation: ecvUp .7s 1.15s both, ecvPulse 2.5s 2s infinite;
+  transition: .3s;
+}
+
+.ecv-whatsapp:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(26,145,84,.4);
+}
+
+.ecv-wa-symbol {
+  font-size: 19px;
+}
+
+.ecv-wa-arrow {
+  margin-left: auto;
+  font-size: 18px;
+}
+
+.ecv-seats {
+  margin: 9px 0 0;
+  color: #a17a36;
+  font-size: 9px;
+  font-weight: 600;
+  animation: ecvUp .7s 1.2s both;
+}
+
+/* FOOTER */
+.ecv-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 5px;
+  padding: 12px 8px;
+  background: #173b64;
+  color: white;
+  animation: ecvUp .7s 1s both;
+}
+
+.ecv-footer div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ecv-footer span {
+  color: #ffd477;
+  font-size: 13px;
+}
+
+/* ANIMATIONS */
+@keyframes ecvFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ecvEntrance {
+  0% { opacity: 0; transform: translateY(40px) scale(.88); }
+  65% { opacity: 1; transform: translateY(-4px) scale(1.015); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes ecvUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ecvSlide {
+  from { opacity: 0; transform: translateX(-25px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ecvPhotoZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+@keyframes ecvDot {
+  50% { box-shadow: 0 0 0 7px rgba(232,161,42,.12); }
+}
+
+@keyframes ecvPulse {
+  0%,100% { box-shadow: 0 6px 17px rgba(26,145,84,.25); }
+  50% { box-shadow: 0 6px 25px rgba(26,145,84,.48); }
+}
+
+/* SMALL SCREEN */
+@media(max-width:390px) {
+  .ecv-card { max-width: 360px; }
+  .ecv-brand { min-height: 65px; }
+  .ecv-brand img { max-width: 100px; }
+  .ecv-brand-text strong { font-size: 10px; }
+  .ecv-image { height: 165px; }
+  .ecv-content { padding: 16px 17px 13px; }
+  .ecv-content h1 { font-size: 28px; }
+  .ecv-footer div { font-size: 7px; }
+}
+
+/* Reduced motion accessibility */
+@media(prefers-reduced-motion:reduce) {
+  #admissionPopup *,
+  #admissionPopup *::before,
+  #admissionPopup *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
+<script>
+(function () {
+  const popup = document.getElementById('admissionPopup');
+  const closeBtn = document.getElementById('ecvClose');
+  const month = document.getElementById('ecvMonth');
+
+  if (!popup || !closeBtn || !month) return;
+
+  // Automatic month and year
+  const now = new Date();
+  month.textContent =
+    now.toLocaleString('en-IN', {month:'long'}) +
+    ' ' + now.getFullYear() + ' Batch';
+
+  // Close popup
+  function closePopup() {
+    popup.style.display = 'none';
+  }
+
+  closeBtn.addEventListener('click', closePopup);
+
+  popup.addEventListener('click', function(e) {
+    if (e.target === popup) closePopup();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closePopup();
+  });
+
+})();
+</script>
+
 <body>
 <header class="ec-site-header">
   <div class="ec-nav-wrap">
